@@ -1,0 +1,186 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-sans: "Inter", "Noto Sans Thai", sans-serif;
+
+  /* Default theme: Indigo */
+  --brand: 99 102 241;
+  --brand-soft: 129 140 248;
+  --bg-from: 15 16 30;
+  --bg-via: 22 18 42;
+  --bg-to: 10 12 24;
+  --surface: 255 255 255;
+  --text: 237 238 248;
+  --text-muted: 160 164 190;
+}
+
+/* ---- Page themes (data-theme on <html>) ---- */
+[data-theme="indigo"] {
+  --brand: 99 102 241;
+  --brand-soft: 129 140 248;
+  --bg-from: 15 16 30;
+  --bg-via: 22 18 42;
+  --bg-to: 10 12 24;
+}
+[data-theme="emerald"] {
+  --brand: 16 185 129;
+  --brand-soft: 52 211 153;
+  --bg-from: 8 24 22;
+  --bg-via: 10 30 26;
+  --bg-to: 6 18 18;
+}
+[data-theme="rose"] {
+  --brand: 244 63 94;
+  --brand-soft: 251 113 133;
+  --bg-from: 28 12 20;
+  --bg-via: 34 14 26;
+  --bg-to: 18 8 14;
+}
+[data-theme="amber"] {
+  --brand: 245 158 11;
+  --brand-soft: 251 191 36;
+  --bg-from: 28 20 8;
+  --bg-via: 32 22 10;
+  --bg-to: 18 13 6;
+}
+[data-theme="sky"] {
+  --brand: 14 165 233;
+  --brand-soft: 56 189 248;
+  --bg-from: 8 20 30;
+  --bg-via: 10 24 38;
+  --bg-to: 6 14 22;
+}
+[data-theme="violet"] {
+  --brand: 168 85 247;
+  --brand-soft: 192 132 252;
+  --bg-from: 22 12 32;
+  --bg-via: 28 14 40;
+  --bg-to: 14 8 22;
+}
+
+/* Light mode variants */
+[data-mode="light"] {
+  --surface: 17 18 32;
+  --text: 24 24 40;
+  --text-muted: 96 100 124;
+}
+[data-mode="light"][data-theme="indigo"] {
+  --bg-from: 238 240 255;
+  --bg-via: 245 244 255;
+  --bg-to: 232 236 252;
+}
+[data-mode="light"][data-theme="emerald"] {
+  --bg-from: 228 250 242;
+  --bg-via: 236 252 245;
+  --bg-to: 222 246 238;
+}
+[data-mode="light"][data-theme="rose"] {
+  --bg-from: 255 235 240;
+  --bg-via: 255 240 244;
+  --bg-to: 252 228 235;
+}
+[data-mode="light"][data-theme="amber"] {
+  --bg-from: 255 246 228;
+  --bg-via: 255 249 235;
+  --bg-to: 252 242 220;
+}
+[data-mode="light"][data-theme="sky"] {
+  --bg-from: 228 244 255;
+  --bg-via: 236 248 255;
+  --bg-to: 220 240 252;
+}
+[data-mode="light"][data-theme="violet"] {
+  --bg-from: 244 235 255;
+  --bg-via: 248 240 255;
+  --bg-to: 238 228 252;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  padding: 0;
+  margin: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: rgb(var(--text));
+  background:
+    radial-gradient(1200px 600px at 10% -10%, rgb(var(--brand) / 0.18), transparent 60%),
+    radial-gradient(900px 500px at 110% 10%, rgb(var(--brand-soft) / 0.14), transparent 55%),
+    linear-gradient(160deg, rgb(var(--bg-from)), rgb(var(--bg-via)) 45%, rgb(var(--bg-to)));
+  background-attachment: fixed;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+[data-mode="light"] body {
+  color: rgb(var(--text));
+}
+
+/* Glass surface helpers */
+.glass {
+  background: rgb(var(--surface) / 0.06);
+  border: 1px solid rgb(var(--surface) / 0.12);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+[data-mode="light"] .glass {
+  background: rgb(255 255 255 / 0.7);
+  border: 1px solid rgb(255 255 255 / 0.9);
+  box-shadow: 0 10px 40px -20px rgb(15 23 42 / 0.25);
+}
+
+.text-muted {
+  color: rgb(var(--text-muted));
+}
+
+/* Inputs */
+.field {
+  width: 100%;
+  border-radius: 0.75rem;
+  padding: 0.7rem 0.9rem;
+  font-size: 0.925rem;
+  color: rgb(var(--text));
+  background: rgb(var(--surface) / 0.07);
+  border: 1px solid rgb(var(--surface) / 0.14);
+  transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+  outline: none;
+}
+[data-mode="light"] .field {
+  background: rgb(255 255 255 / 0.85);
+  border: 1px solid rgb(15 23 42 / 0.12);
+}
+.field::placeholder {
+  color: rgb(var(--text-muted) / 0.7);
+}
+.field:focus {
+  border-color: rgb(var(--brand));
+  box-shadow: 0 0 0 3px rgb(var(--brand) / 0.25);
+}
+
+.label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+  color: rgb(var(--text-muted));
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--brand) / 0.4);
+  border-radius: 99px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
